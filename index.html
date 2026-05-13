@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhay Mishra — Product Manager</title>
+<meta name="description" content="Product Manager building AI products that ship. Three production AI agents in 12 months at UnifyApps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f5f1ea;
+  --paper-deep: #ede6d9;
+  --ink: #1a1814;
+  --ink-soft: #4a4640;
+  --ink-faint: #8a847a;
+  --accent: #6b2737;
+  --accent-soft: #8b3a4a;
+  --rule: #d8cfbe;
+  --grid-max: 1200px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle paper grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+
+.container {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Top nav */
+.top-nav {
+  padding: 32px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 80px;
+}
+
+.brand {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.brand strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.nav-links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* Hero */
+.hero {
+  padding: 40px 0 120px;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.98;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  margin-bottom: 40px;
+  max-width: 1000px;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 300;
+}
+
+.hero-lede {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.45;
+  font-weight: 300;
+  color: var(--ink-soft);
+  max-width: 720px;
+  margin-bottom: 56px;
+  font-variation-settings: "opsz" 36;
+}
+
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+  max-width: 900px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.meta-value {
+  font-size: 15px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.meta-value a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  transition: border-color 0.2s;
+}
+
+.meta-value a:hover {
+  border-color: var(--accent);
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4a7c59;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* Section structure */
+section {
+  padding: 100px 0;
+  border-top: 1px solid var(--rule);
+  position: relative;
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 64px;
+  margin-bottom: 80px;
+}
+
+.section-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 12px;
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  max-width: 800px;
+  font-variation-settings: "opsz" 72;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 300;
+}
+
+.section-intro {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  line-height: 1.55;
+  font-weight: 300;
+  color: var(--ink-soft);
+  max-width: 700px;
+  margin-top: 20px;
+  font-variation-settings: "opsz" 36;
+}
+
+/* Work cards — shipped work */
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.work-card {
+  background: var(--paper);
+  padding: 48px 40px;
+  transition: background 0.3s;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  position: relative;
+}
+
+.work-card:hover {
+  background: var(--paper-deep);
+}
+
+.work-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.work-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.work-tag.shipped { color: #4a7c59; }
+.work-tag.teardown { color: var(--accent); }
+
+.work-arrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  color: var(--ink-faint);
+  transition: transform 0.3s, color 0.3s;
+}
+
+.work-card:hover .work-arrow {
+  transform: translate(4px, -4px);
+  color: var(--accent);
+}
+
+.work-title {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin-bottom: 16px;
+  font-variation-settings: "opsz" 48;
+}
+
+.work-subtitle {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin-bottom: 32px;
+  line-height: 1.55;
+  flex-grow: 1;
+}
+
+.work-stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+}
+
+.work-stat strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Teardown list — different treatment from shipped work */
+.teardown-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.teardown-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 280px 80px;
+  gap: 40px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+  align-items: center;
+  transition: padding 0.3s, background 0.3s;
+}
+
+.teardown-row:first-child {
+  border-top: 1px solid var(--rule);
+}
+
+.teardown-row:hover {
+  padding-left: 16px;
+  background: linear-gradient(to right, var(--paper-deep), transparent 60%);
+}
+
+.teardown-index {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--ink-faint);
+  letter-spacing: 0.05em;
+}
+
+.teardown-info h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
+  font-variation-settings: "opsz" 36;
+}
+
+.teardown-info p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.teardown-thesis {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  font-weight: 300;
+}
+
+.teardown-arrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 20px;
+  color: var(--ink-faint);
+  text-align: right;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.teardown-row:hover .teardown-arrow {
+  transform: translateX(8px);
+  color: var(--accent);
+}
+
+/* Thinking section — quote style */
+.thinking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.thinking-card {
+  padding: 48px 0;
+  border-top: 2px solid var(--ink);
+}
+
+.thinking-card-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+
+.thinking-card-title {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin-bottom: 20px;
+  font-variation-settings: "opsz" 36;
+}
+
+.thinking-card-body {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.thinking-card-body em {
+  color: var(--ink);
+  font-style: italic;
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+}
+
+/* Footer / contact */
+.footer {
+  padding: 120px 0 80px;
+  border-top: 1px solid var(--rule);
+  margin-top: 60px;
+}
+
+.footer-lede {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 48px;
+  max-width: 900px;
+  font-variation-settings: "opsz" 72;
+}
+
+.footer-lede em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  padding-top: 48px;
+  border-top: 1px solid var(--rule);
+}
+
+.footer-col h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.footer-col a {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 16px;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--accent);
+}
+
+.footer-bottom {
+  margin-top: 80px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-faint);
+  letter-spacing: 0.05em;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .container { padding: 0 24px; }
+  .top-nav { padding: 20px 0; margin-bottom: 40px; }
+  .nav-links { gap: 20px; font-size: 12px; }
+  .hero { padding: 24px 0 64px; }
+  .hero-meta { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .section-header { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; }
+  .work-grid { grid-template-columns: 1fr; }
+  .work-card { min-height: auto; padding: 32px 24px; }
+  .work-title { font-size: 26px; }
+  .teardown-row { grid-template-columns: 40px 1fr 40px; gap: 20px; padding: 28px 0; }
+  .teardown-thesis { display: none; }
+  .teardown-info h3 { font-size: 22px; }
+  .thinking-grid { grid-template-columns: 1fr; gap: 0; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 12px; }
+  section { padding: 64px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <div class="brand"><strong>Abhay Mishra</strong> &nbsp;&nbsp;/&nbsp;&nbsp; Product</div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#teardowns">Teardowns</a>
+      <a href="#thinking">Thinking</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-eyebrow">Product Manager &nbsp;·&nbsp; AI Applications</div>
+    <h1 class="hero-title">
+      I build AI products<br>
+      that <em>ship</em> and move <em>metrics</em>.
+    </h1>
+    <p class="hero-lede">
+      Three production AI agents in twelve months at UnifyApps. One took text-to-SQL accuracy from 30% to 95% and cut analyst cohort-creation time from five hours to fifteen minutes — for fifty-plus users across six teams.
+    </p>
+
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Status</span>
+        <span class="meta-value"><span class="status-dot"></span>Open to Senior PM</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Based in</span>
+        <span class="meta-value">UAE · open to relocate</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Currently</span>
+        <span class="meta-value">APM, UnifyApps</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Reach me</span>
+        <span class="meta-value"><a href="mailto:chrismishra1@gmail.com">Email</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/abhaymishraai" target="_blank">LinkedIn</a></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SHIPPED WORK -->
+  <section id="work">
+    <div class="section-header">
+      <div class="section-number">01 &nbsp;/&nbsp; Shipped</div>
+      <div>
+        <h2 class="section-title">What I've <em>actually</em> built.</h2>
+        <p class="section-intro">Production AI products with measurable outcomes. The numbers below are real, the trade-offs are documented, and I can walk you through any decision in detail.</p>
+      </div>
+    </div>
+
+    <div class="work-grid">
+
+      <a href="text-to-sql.html" class="work-card">
+        <div class="work-card-header">
+          <span class="work-tag shipped">Shipped · UnifyApps · 2025</span>
+          <span class="work-arrow">↗</span>
+        </div>
+        <h3 class="work-title">Text-to-SQL Copilot</h3>
+        <p class="work-subtitle">An AI copilot that lets non-technical business users generate SQL-backed campaign cohorts in natural language. Rolled out to fifty-plus users across six teams.</p>
+        <div class="work-stat">
+          <span>Accuracy <strong>30% → 95%</strong></span>
+          <span>Time <strong>5h → 15min</strong></span>
+        </div>
+      </a>
+
+      <a href="manager-assist.html" class="work-card">
+        <div class="work-card-header">
+          <span class="work-tag shipped">Shipped · UnifyApps · 2025</span>
+          <span class="work-arrow">↗</span>
+        </div>
+        <h3 class="work-title">AI Manager Assist Agent</h3>
+        <p class="work-subtitle">An agent that helps managers run quarterly performance reviews — generating summaries, feedback drafts, rating rationale, and growth plans in a single workflow.</p>
+        <div class="work-stat">
+          <span>Prep time <strong>90min → 15min</strong></span>
+          <span>HR calibration <strong>+consistency</strong></span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- TEARDOWNS -->
+  <section id="teardowns">
+    <div class="section-header">
+      <div class="section-number">02 &nbsp;/&nbsp; Strategy</div>
+      <div>
+        <h2 class="section-title">Products I don't work on, <em>torn down</em>.</h2>
+        <p class="section-intro">Four teardowns. Each one starts with a thesis I'd defend in an interview, ends with a 90-day plan, and shows my real reasoning between the two. No filler.</p>
+      </div>
+    </div>
+
+    <div class="teardown-list">
+
+      <a href="frontify.html" class="teardown-row">
+        <span class="teardown-index">— 01</span>
+        <div class="teardown-info">
+          <h3>Frontify</h3>
+          <p>18 slides &nbsp;·&nbsp; brand operations platform &nbsp;·&nbsp; senior PM lens</p>
+        </div>
+        <div class="teardown-thesis">"Frontify built the moat. They just don't show it."</div>
+        <span class="teardown-arrow">→</span>
+      </a>
+
+      <a href="cars24.html" class="teardown-row">
+        <span class="teardown-index">— 02</span>
+        <div class="teardown-info">
+          <h3>Cars24 — Sell Journey</h3>
+          <p>17-page strategy memo &nbsp;·&nbsp; conversion teardown &nbsp;·&nbsp; AI placement</p>
+        </div>
+        <div class="teardown-thesis">"The largest used-car auction in India. The seller can't see it."</div>
+        <span class="teardown-arrow">→</span>
+      </a>
+
+      <a href="omni.html" class="teardown-row">
+        <span class="teardown-index">— 03</span>
+        <div class="teardown-info">
+          <h3>Omni Analytics</h3>
+          <p>13 slides &nbsp;·&nbsp; AI-native BI &nbsp;·&nbsp; semantic-layer thesis</p>
+        </div>
+        <div class="teardown-thesis">"Semantic-layer-first AI is the right bet for the next five years of BI."</div>
+        <span class="teardown-arrow">→</span>
+      </a>
+
+      <a href="gostops.html" class="teardown-row">
+        <span class="teardown-index">— 04</span>
+        <div class="teardown-info">
+          <h3>goSTOPS</h3>
+          <p>15 slides &nbsp;·&nbsp; backpacker hostel chain &nbsp;·&nbsp; consumer + ops</p>
+        </div>
+        <div class="teardown-thesis">"India's biggest backpacker chain. The product hasn't caught up to the brand."</div>
+        <span class="teardown-arrow">→</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- THINKING -->
+  <section id="thinking">
+    <div class="section-header">
+      <div class="section-number">03 &nbsp;/&nbsp; Operating</div>
+      <div>
+        <h2 class="section-title">How I <em>actually</em> think.</h2>
+        <p class="section-intro">Three principles that show up in everything I ship. They're not generic PM advice — each one comes from a real decision I made or a real mistake I learned from.</p>
+      </div>
+    </div>
+
+    <div class="thinking-grid">
+
+      <div class="thinking-card">
+        <div class="thinking-card-num">— Principle 01</div>
+        <h3 class="thinking-card-title">Accuracy is never one number.</h3>
+        <p class="thinking-card-body">When I shipped the text-to-SQL copilot, the team wanted a single accuracy metric. I pushed back and built an <em>eight-metric LLM-as-judge framework</em>: factual accuracy, instruction following, completeness, reasoning, conciseness, tone, safety, latency. A model that's 90% accurate but 30% safe is not a 60% model — it's a liability. Reducing AI quality to a single number is how products end up on Twitter for the wrong reasons.</p>
+      </div>
+
+      <div class="thinking-card">
+        <div class="thinking-card-num">— Principle 02</div>
+        <h3 class="thinking-card-title">Own the estimate-to-actual gap.</h3>
+        <p class="thinking-card-body">Every product has a moment where promised value diverges from delivered value. Cars24 promises a price online, then delivers a different one after the auction. Frontify promises an AI assistant, then gates it behind Enterprise. <em>The seller absorbs the gap.</em> Most PMs treat that gap as marketing's problem. It's not. It's the most important UX moment in the funnel, and it's where trust is built or quietly destroyed.</p>
+      </div>
+
+      <div class="thinking-card">
+        <div class="thinking-card-num">— Principle 03</div>
+        <h3 class="thinking-card-title">"AI-powered" is not a feature.</h3>
+        <p class="thinking-card-body">If the user has to be told a feature uses AI for the feature to feel valuable, the feature is not valuable. A good AI feature feels <em>obvious in retrospect</em> — like it should always have been there. The auction-visibility layer I proposed for Cars24 doesn't say "AI-powered." It says "47 dealers bid on your car." The mechanism does the work. The label is for press releases.</p>
+      </div>
+
+      <div class="thinking-card">
+        <div class="thinking-card-num">— Principle 04</div>
+        <h3 class="thinking-card-title">Ship the eval before the model.</h3>
+        <p class="thinking-card-body">The fastest way to slow an AI team down is to ship features without evaluation infrastructure. Every LLM product I've built started with the eval set, not the prompt. <em>If you can't measure regression, you'll ship regression.</em> The 30% → 95% accuracy gain on text-to-SQL was 80% eval discipline and 20% prompt iteration. Most teams reverse the ratio and wonder why their AI demos look better than their AI in production.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <p class="footer-lede">
+      If you're hiring someone to ship<br>
+      <em>AI products that actually move metrics</em>,<br>
+      let's talk.
+    </p>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Direct</h4>
+        <a href="mailto:chrismishra1@gmail.com">chrismishra1@gmail.com</a>
+        <a href="https://linkedin.com/in/abhaymishraai" target="_blank">linkedin.com/in/abhaymishraai</a>
+      </div>
+      <div class="footer-col">
+        <h4>Looking for</h4>
+        <a>Senior PM · AI Products</a>
+        <a>Enterprise SaaS · AI Infra</a>
+        <a>EMEA · Remote · UAE-based</a>
+      </div>
+      <div class="footer-col">
+        <h4>Also available</h4>
+        <a href="abhay-mishra-resume.pdf" target="_blank">Resume (PDF) →</a>
+        <a>More work on request</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Abhay Mishra</span>
+      <span>Designed and built end-to-end</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+// Subtle scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('section, .hero').forEach(el => {
+  el.classList.add('reveal');
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>

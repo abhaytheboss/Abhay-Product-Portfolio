@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text-to-SQL Copilot — Abhay Mishra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+
+<div class="container">
+
+  <nav class="top-nav">
+    <a href="index.html" class="brand"><strong>Abhay Mishra</strong> &nbsp;&nbsp;/&nbsp;&nbsp; Product</a>
+    <a href="index.html" class="back-link">← Back to all work</a>
+  </nav>
+
+  <header class="case-hero">
+    <div class="case-eyebrow">Shipped · UnifyApps · 2025</div>
+    <h1 class="case-title">Text-to-SQL <em>Copilot</em>.</h1>
+    <p class="case-lede">
+      An AI copilot that lets non-technical business users generate SQL-backed campaign cohorts in plain English. Rolled out to fifty-plus users across six teams, turning a five-hour analyst bottleneck into a fifteen-minute self-serve flow.
+    </p>
+
+    <div class="case-meta">
+      <div class="case-meta-item">
+        <span class="case-meta-label">Role</span>
+        <span class="case-meta-value">Product Analyst → owner</span>
+      </div>
+      <div class="case-meta-item">
+        <span class="case-meta-label">Team</span>
+        <span class="case-meta-value">PM, 2 eng, 1 data scientist</span>
+      </div>
+      <div class="case-meta-item">
+        <span class="case-meta-label">Timeline</span>
+        <span class="case-meta-value">Q3 2025 — production</span>
+      </div>
+      <div class="case-meta-item">
+        <span class="case-meta-label">Customer</span>
+        <span class="case-meta-value">boAt (D2C, India)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-body">
+
+    <section class="case-section read">
+      <div class="case-section-num">01 &nbsp;/&nbsp; The problem</div>
+      <h2>Analysts were <em>the bottleneck</em>, and the business didn't have time to wait.</h2>
+
+      <p>boAt's marketing org wanted to run more campaigns. The constraint wasn't ideas or budget — it was cohort definition. Every campaign required SQL against a sprawling customer-360 schema: master tables, behavioral events, RFM segments, wearables data. The path looked like this:</p>
+
+      <ol>
+        <li><strong>Marketer:</strong> "I want everyone who bought airdopes in the last 90 days and hasn't bought wearables."</li>
+        <li><strong>Analyst:</strong> takes the request, writes SQL, returns the cohort.</li>
+        <li><strong>Iterate:</strong> three or four times because the marketer's mental model and the schema don't match.</li>
+        <li><strong>Time elapsed:</strong> five hours of analyst time per cohort, days of calendar time.</li>
+      </ol>
+
+      <p>With more than a hundred campaign requests in flight monthly, this was a productivity ceiling that no amount of hiring would fix.</p>
+
+      <div class="callout">
+        <p><strong>The constraint that shaped everything:</strong> the marketers were not going to learn SQL, and the analysts were not going to multiply by ten. The only path was self-serve. The only path to self-serve was natural language. The only path to <em>safe</em> natural language was an eval framework I could trust.</p>
+      </div>
+    </section>
+
+    <section class="case-section read">
+      <div class="case-section-num">02 &nbsp;/&nbsp; The starting point</div>
+      <h2>The first version was <em>30% accurate</em>.</h2>
+
+      <p>The naive build — prompt the LLM with the schema, get SQL back, run it — worked roughly thirty percent of the time. The other seventy percent failed in instructive ways:</p>
+
+      <ul>
+        <li><strong>Ambiguous business terms.</strong> "Active customers" meant three different things to three different teams. The model would pick one and not tell anyone.</li>
+        <li><strong>Schema sprawl.</strong> Sixty-plus tables, hundreds of columns. The model would invent column names that <em>sounded</em> right.</li>
+        <li><strong>Join paths.</strong> Multiple valid joins, only one correct. The model would pick the shortest path, which was often wrong.</li>
+        <li><strong>Silent failure.</strong> The query would run and return rows. The rows would be wrong. Nobody knew until a campaign went to the wrong audience.</li>
+      </ul>
+
+      <p>The third failure mode was the dangerous one. A wrong cohort that <em>runs</em> is worse than no cohort at all, because trust gets destroyed silently.</p>
+    </section>
+
+    <section class="case-section read">
+      <div class="case-section-num">03 &nbsp;/&nbsp; What I did</div>
+      <h2>Built the eval before I touched the prompt.</h2>
+
+      <p>The temptation in LLM work is to start with the prompt and iterate against vibes. I refused. The first thing I shipped wasn't the copilot — it was the eval set.</p>
+
+      <h3>The eight-metric framework</h3>
+      <p>I designed an LLM-as-judge evaluation framework scoring every generated query across eight dimensions, not one:</p>
+
+      <table class="case-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>What it catches</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Factual accuracy</strong></td><td>Did the SQL actually return the right rows on the eval dataset?</td></tr>
+          <tr><td><strong>Instruction following</strong></td><td>Did it use the filter the user asked for, not a similar one?</td></tr>
+          <tr><td><strong>Completeness</strong></td><td>Did it handle all parts of a compound request?</td></tr>
+          <tr><td><strong>Reasoning quality</strong></td><td>Were the join paths defensible? Could the analyst review and approve?</td></tr>
+          <tr><td><strong>Conciseness</strong></td><td>Was the SQL minimal, or did it add unnecessary CTEs?</td></tr>
+          <tr><td><strong>Tone</strong></td><td>For the user-facing explanation: was it plain English or jargon?</td></tr>
+          <tr><td><strong>Safety</strong></td><td>Did it scope the query to the user's permissions? Reject destructive ops?</td></tr>
+          <tr><td><strong>Latency</strong></td><td>Did it return in under fifteen seconds? (The product would fail above thirty.)</td></tr>
+        </tbody>
+      </table>
+
+      <p>Each dimension was a separate guardrail. A query that's 95% accurate but fails safety doesn't ship. A query that's 90% accurate but takes 60 seconds doesn't ship. The single-number "accuracy" metric was retired on day one.</p>
+
+      <h3>The semantic layer</h3>
+      <p>The second thing I built wasn't a better prompt. It was a layer between the user and the schema. Business terms ("active customer," "wearables buyer," "airdopes user") got formal definitions, owned by analytics, approved once, reused forever. The copilot resolved business language against this layer <em>before</em> it touched SQL generation.</p>
+
+      <p>This was the unlock. Most text-to-SQL products fail because they let the model translate ambiguous business language directly to ambiguous SQL. Adding a deterministic resolution step in the middle is what took accuracy from "demo-quality" to "production-quality."</p>
+
+      <h3>The human in the loop</h3>
+      <p>For the first three months, every query went through analyst review before execution. This wasn't a workaround — it was the data source. Each correction became a training example. The eval set grew from 50 cases to 800 in twelve weeks. By the time we removed the review step for low-risk queries, the eval pass rate was 95%.</p>
+    </section>
+
+    <div class="pullquote read">
+      <p>"The 30 to 95 accuracy gain was 80% eval discipline and 20% prompt iteration. Most teams reverse the ratio and wonder why their AI demos look better than their AI in production."</p>
+      <div class="pullquote-attr">— On building text-to-SQL that ships</div>
+    </div>
+
+    <section class="case-section read">
+      <div class="case-section-num">04 &nbsp;/&nbsp; The outcome</div>
+      <h2>Results that survive scrutiny.</h2>
+    </section>
+
+    <div class="container" style="padding:0 40px;">
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-num">95%</div>
+          <div class="metric-label">SQL accuracy on the production eval set, up from <strong>30%</strong> at v0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-num">5h → 15m</div>
+          <div class="metric-label">Average analyst time per cohort, end-to-end</div>
+        </div>
+        <div class="metric">
+          <div class="metric-num">+65%</div>
+          <div class="metric-label">Analyst productivity gain, freed for higher-leverage work</div>
+        </div>
+        <div class="metric">
+          <div class="metric-num">100 → 250</div>
+          <div class="metric-label">Monthly campaigns supported, with the same analyst team</div>
+        </div>
+        <div class="metric">
+          <div class="metric-num">50+</div>
+          <div class="metric-label">Self-serve users across <strong>6 teams</strong> at boAt</div>
+        </div>
+        <div class="metric">
+          <div class="metric-num">800</div>
+          <div class="metric-label">Eval cases grown organically from analyst review feedback</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="case-section read">
+      <div class="case-section-num">05 &nbsp;/&nbsp; What I'd do differently</div>
+      <h2>The honest <em>self-assessment</em>.</h2>
+
+      <p>Three things I'd change if I were running this again:</p>
+
+      <ul>
+        <li><strong>I'd ship the explanation layer earlier.</strong> Users tolerated wrong SQL for longer than they should have because the copilot didn't tell them <em>why</em> it interpreted their request a certain way. Adding "I read this as: customers who [X], excluding [Y]" up front would have caught misalignment before query execution. We added it in v3. It should have been in v1.</li>
+
+        <li><strong>I leaned too hard on analyst review at the start.</strong> The intent was data collection — and it worked — but it created a perception that the copilot was a draft tool, not a production tool. Some users never made the mental shift even after we'd earned the accuracy to support self-serve. If I were doing it again, I'd carve out "high-confidence" queries earlier and let them through without review.</li>
+
+        <li><strong>I underinvested in the failure UX.</strong> When the copilot couldn't generate a query, the fallback was a generic "try rephrasing" message. The right fallback was: "I'm confident about these parts of your request, unsure about [X] — can you clarify?" The model already had the uncertainty signal. I didn't surface it well.</li>
+      </ul>
+    </section>
+
+    <section class="case-section read">
+      <div class="case-section-num">06 &nbsp;/&nbsp; What this taught me</div>
+      <h2>Two principles I now carry into every AI product.</h2>
+
+      <p><strong>Accuracy is never one number.</strong> If you reduce LLM quality to a single metric, you ship the wrong product. The eval framework I built for this project is the same one I now apply to every AI feature — including evaluating general-purpose AI agents against ChatGPT in a separate benchmark.</p>
+
+      <p><strong>The interpretation layer is the product.</strong> The LLM is a commodity. The schema is shared. What's defensible is the layer that translates between business language and data — the semantic layer. This insight directly shaped how I think about products like Omni Analytics (where the semantic layer is the entire pitch) and where I'd take AI in enterprise SaaS broadly.</p>
+    </section>
+
+  </main>
+
+  <!-- NEXT / PREV -->
+  <nav class="case-foot">
+    <div class="case-foot-grid">
+      <a href="index.html" class="case-foot-link">
+        <div class="fl-label">← Back to portfolio</div>
+        <div class="fl-title">All work</div>
+      </a>
+      <a href="manager-assist.html" class="case-foot-link next">
+        <div class="fl-label">Next shipped work →</div>
+        <div class="fl-title">AI Manager Assist</div>
+      </a>
+    </div>
+  </nav>
+
+  <div class="case-contact">
+    <p>If you're building AI products that need to actually work in production, I'd love to talk.</p>
+    <a href="mailto:chrismishra1@gmail.com">chrismishra1@gmail.com</a>
+  </div>
+
+</div>
+
+</body>
+</html>

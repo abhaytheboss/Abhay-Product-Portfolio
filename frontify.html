@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontify Teardown — Abhay Mishra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+
+<div class="container">
+
+  <nav class="top-nav">
+    <a href="index.html" class="brand"><strong>Abhay Mishra</strong> &nbsp;&nbsp;/&nbsp;&nbsp; Product</a>
+    <a href="index.html" class="back-link">← Back to all work</a>
+  </nav>
+
+  <header class="case-hero">
+    <div class="case-eyebrow">Teardown · Strategy · 18 slides</div>
+    <h1 class="case-title">Frontify, <em>scored honestly</em>.</h1>
+    <p class="case-lede">
+      An 18-slide senior-PM teardown of Frontify's brand operations platform. Honest scoring across eight product pillars, three competitive vectors, twenty-six prioritized recommendations, and a first-90-days plan.
+    </p>
+
+    <div class="case-meta">
+      <div class="case-meta-item">
+        <span class="case-meta-label">Product</span>
+        <span class="case-meta-value">Frontify</span>
+      </div>
+      <div class="case-meta-item">
+        <span class="case-meta-label">Category</span>
+        <span class="case-meta-value">Brand operations · SaaS</span>
+      </div>
+      <div class="case-meta-item">
+        <span class="case-meta-label">Scope</span>
+        <span class="case-meta-value">18 slides · ~6,000 words</span>
+      </div>
+      <div class="case-meta-item">
+        <span class="case-meta-label">Built for</span>
+        <span class="case-meta-value">Senior PM application</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-body">
+
+    <section class="case-section read">
+      <div class="case-section-num">01 &nbsp;/&nbsp; The thesis</div>
+      <h2>Frontify built the moat. They just <em>don't show it</em>.</h2>
+
+      <p>Frontify is the most aesthetically polished, vertically integrated brand platform on the market. Twenty-five of the Interbrand Top 100 are customers. Customer satisfaction is 96%. The unification of guidelines, DAM, templates, and portal in one runtime is genuinely defensible.</p>
+
+      <p>And yet Frontify sits in the Forrester Contender tier, not Leader. Why? Because the moat — the unified runtime, the brand SDK, the depth — isn't visible to the market the way it's visible inside the product. Three competitive vectors are closing in (Adobe GenStudio from above, Canva Enterprise from below, Writer + Typeface in the AI-native middle), and the flagship AI feature — Brand Assistant — is still in Open Beta, Enterprise-only, and cannot read PDFs or images.</p>
+
+      <p>The window to defend the enterprise moat closes by 2027. This teardown is the plan.</p>
+    </section>
+
+    <section class="case-section read">
+      <div class="case-section-num">02 &nbsp;/&nbsp; Why I picked this product</div>
+      <h2>Three reasons Frontify was the right teardown to build.</h2>
+
+      <ul>
+        <li><strong>It's a category that doesn't have a clean winner yet.</strong> "Brand operations" is genuinely under-defined. Most teardowns pick a category leader and grade them; this one had room for a real strategic argument about category creation.</li>
+
+        <li><strong>The AI question is genuinely hard here.</strong> Frontify's Brand Assistant is the right idea executed too conservatively. The teardown forced me to think carefully about <em>where</em> AI should be placed in an enterprise product — not as a chatbot, but as infrastructure (the proposed Brand API and MCP server).</li>
+
+        <li><strong>The PM gap maps to my background.</strong> The product's biggest weaknesses (LLM eval discipline, Microsoft integration depth, semantic search at scale) are exactly the muscles I've been building at UnifyApps. The teardown was a chance to argue not just <em>what</em> Frontify should do, but <em>why I'd be the person to do it</em>.</li>
+      </ul>
+    </section>
+
+    <section class="case-section read">
+      <div class="case-section-num">03 &nbsp;/&nbsp; The three insights I'm proudest of</div>
+      <h2>Where the analysis earned its keep.</h2>
+
+      <h3>1. The Brand API as the system-of-record for AI agents</h3>
+      <p>The single highest-leverage strategic bet I'd make at Frontify is positioning the platform as <em>the API that AI agents call</em> for brand-grounded generation. A versioned, signed, permissioned Brand API that any LLM, agent, or downstream tool authenticates against. Done well, Frontify becomes infrastructure the way Stripe became infrastructure for payments. This is the bet that decides whether Frontify is a platform in 2027 or a beautifully designed feature inside someone else's stack.</p>
+
+      <p><em>Why this works:</em> AI agents are going to generate brand content. The question is whether they call Frontify or hallucinate. Owning the API surface — and the MCP server that exposes it — is how you make Frontify the default for ten downstream tools you don't own.</p>
+
+      <h3>2. The Brand Assistant is in Open Beta because it's the wrong product</h3>
+      <p>Frontify's flagship AI feature has been in Open Beta for over a year. It's Enterprise-only. It can't read PDFs or images. This isn't a roadmap delay — it's an architectural mismatch. The product is positioned as a brand chatbot, but the actual value is brand compliance enforcement. The teardown reframes it: ship a Brand Compliance Agent (Slack bot + browser extension + Creative Cloud plugin) that scores any creative — including content made in Canva, Adobe Express, or ChatGPT — for brand fit. That's the wedge.</p>
+
+      <h3>3. The North Star metric is wrong</h3>
+      <p>Frontify is optimizing for paid MAU growth per account. This creates a perverse incentive — the pricing model penalizes the exact behavior they need (broad adoption). The teardown proposes a replacement: <em>Weekly Active Brand Builders per Account</em>. Uber went from launch to 20,000 internal brand builders post-Postmates. That's 12% of company-wide adoption. That metric maps to retention, expansion, and even MAU pricing. The current metric is fighting the strategy.</p>
+
+      <div class="callout">
+        <p><strong>The unifying insight:</strong> Frontify has built infrastructure but is selling features. Repositioning the platform as the brand-grounded API that everyone else's AI calls is the single change that unlocks all three problems.</p>
+      </div>
+    </section>
+
+    <section class="case-section read">
+      <div class="case-section-num">04 &nbsp;/&nbsp; Open questions</div>
+      <h2>What I'd want to know in week one.</h2>
+
+      <p>A senior PM signals seniority by being precise about uncertainty. If I joined Frontify, these are the questions I'd ask before committing to any of the bets in the deck:</p>
+
+      <ul>
+        <li><strong>What's the actual Brand Assistant adoption inside Growth-tier accounts?</strong> The teardown assumes it's low; I'd want the data. If it's surprisingly high, the "ship to GA" bet (D1) ranks higher than the "build an agent" bet (D2).</li>
+
+        <li><strong>How much of the 96% CSAT is selection bias?</strong> If 4% of customers churn loudly and we only survey the 96% who stay, the score is hiding renewal risk. The teardown leans on CSAT as a defensibility signal — I'd want to validate that lean before betting on it.</li>
+
+        <li><strong>What's the actual Adobe GenStudio overlap?</strong> The teardown calls Adobe an existential threat at renewal for customers paying Adobe $200K+/yr. The size of that overlap inside Frontify's book determines whether the "Brand API" bet is offense or pure defense.</li>
+
+        <li><strong>Is the absence of public pricing a deliberate moat or unforced error?</strong> I argue for transparent pricing in the teardown, but I don't know the internal arguments against it. Some enterprise companies guard pricing precisely because their procurement-led sales motion depends on opacity. I'd need to see the data on bottom-of-funnel before pushing the bet.</li>
+
+        <li><strong>What's the relationship with the TwicPics CDN acquisition?</strong> The Image Worker primitive is mentioned as defensible; I'd want to know how deeply it's integrated and whether it underpins any of the generative-templates bet (D3).</li>
+      </ul>
+    </section>
+
+    <div class="pullquote read">
+      <p>"Frontify has built the most aesthetically credible, vertically integrated brand operating system on the market. Its weaknesses aren't random — they cluster in three areas, all addressable in 18 months."</p>
+      <div class="pullquote-attr">— Closing slide of the teardown</div>
+    </div>
+
+    <section class="case-section read">
+      <div class="case-section-num">05 &nbsp;/&nbsp; What's in the deck</div>
+      <h2>The full eighteen slides.</h2>
+
+      <p>The deck covers eight sections: company snapshot, strategic position, competitive landscape, product feature audit (eight pillars scored honestly), UX and funnel diagnosis, personas and jobs-to-be-done, twenty-six prioritized recommendations across four buckets (UX polish, conversion, strategic bets, AI-native reimagine), and a first-90-days plan tied to three P0 projects.</p>
+
+      <p>Every recommendation includes a hypothesis, a customer-pain or strategic-threat anchor, an effort estimate, a risk profile, and a kill criterion. That's the discipline a senior PM brings — not just ideas, but the structure to know when to stop.</p>
+    </section>
+
+    <div class="artifact-block read">
+      <div class="artifact-label">— The artifact</div>
+      <h3>Frontify Product Teardown — 18 slides (PDF)</h3>
+      <p style="color: var(--ink-soft); margin-bottom: 8px;">Built end-to-end. Design, copy, analysis, recommendations. ~6,000 words.</p>
+      <a href="Frontify_product_teardown.pdf" target="_blank" class="artifact-link">Open the full deck ↗</a>
+    </div>
+
+    <section class="case-section read">
+      <div class="case-section-num">06 &nbsp;/&nbsp; What this teardown taught me</div>
+      <h2>The meta-lesson.</h2>
+
+      <p>The first draft of this deck had 40 recommendations. The final has 26. The hardest part of senior-PM thinking isn't generating ideas — it's killing your own. Every cut recommendation forced a sharper test: <em>is this actually load-bearing for the thesis, or am I padding?</em></p>
+
+      <p>The other lesson: positioning beats features. Most of Frontify's competitive risk isn't that competitors will out-feature them. It's that Frontify is being categorized as a feature when they've actually built infrastructure. The teardown's job isn't to invent new product — it's to make the existing product legible to a market that's evaluating it against the wrong reference class.</p>
+    </section>
+
+  </main>
+
+  <nav class="case-foot">
+    <div class="case-foot-grid">
+      <a href="manager-assist.html" class="case-foot-link">
+        <div class="fl-label">← Previous</div>
+        <div class="fl-title">AI Manager Assist</div>
+      </a>
+      <a href="cars24.html" class="case-foot-link next">
+        <div class="fl-label">Next teardown →</div>
+        <div class="fl-title">Cars24 Strategy Memo</div>
+      </a>
+    </div>
+  </nav>
+
+  <div class="case-contact">
+    <p>I built this for a Frontify application. The thinking applies wherever AI meets enterprise SaaS.</p>
+    <a href="mailto:chrismishra1@gmail.com">chrismishra1@gmail.com</a>
+  </div>
+
+</div>
+
+</body>
+</html>
